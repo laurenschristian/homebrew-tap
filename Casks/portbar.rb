@@ -1,6 +1,6 @@
 cask "portbar" do
-  version "1.1.1"
-  sha256 "fd5305bd0c03e2fd71d913981b77c872e584414ab185dc6947b8d865ce3c6b78"
+  version "1.2.0"
+  sha256 "f569e1a3b60189002524ae54936c100a1245bbf7b4711a4e77bc173d8162ce0e"
 
   url "https://github.com/laurenschristian/portbar/releases/download/v#{version}/PortBar-v#{version}.dmg"
   name "PortBar"
