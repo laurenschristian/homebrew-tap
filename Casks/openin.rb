@@ -1,6 +1,6 @@
 cask "openin" do
-  version "1.5.0"
-  sha256 "c462401a2e30ace1362a03f2b20a1576ec3b3d2284d9ceac2c37dfe066b08fb3"
+  version "1.6.0"
+  sha256 "585c95bdd61d5755e326d54bd2f4516e2701d3440ba895c8e7042417ca50fd05"
 
   url "https://github.com/laurenschristian/OpenInApp/releases/download/v#{version}/OpenIn-v#{version}.dmg"
   name "OpenIn"
