@@ -11,12 +11,11 @@ cask "tuckbar" do
 
   app "TuckBar.app"
 
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/TuckBar.app"]
+  end
+
   uninstall quit: "com.laurenschristian.tuckbar"
 
   zap trash: "~/Library/Preferences/com.laurenschristian.tuckbar.plist"
-
-  caveats <<~EOS
-    TuckBar is not notarized. Before the first launch, run:
-      xattr -dr com.apple.quarantine /Applications/TuckBar.app
-  EOS
 end

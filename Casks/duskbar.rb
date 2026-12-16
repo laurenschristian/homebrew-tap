@@ -11,13 +11,11 @@ cask "duskbar" do
 
   app "DuskBar.app"
 
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/DuskBar.app"]
+  end
+
   uninstall quit: "com.laurenschristian.duskbar"
 
   zap trash: "~/Library/Preferences/com.laurenschristian.duskbar.plist"
-
-  caveats <<~EOS
-    DuskBar is not notarized. Before the first launch, run:
-      xattr -dr com.apple.quarantine /Applications/DuskBar.app
-    Quit other screen color apps first; they fight over the display.
-  EOS
 end

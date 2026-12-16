@@ -12,12 +12,11 @@ cask "hush-audio" do
 
   app "Hush.app"
 
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Hush.app"]
+  end
+
   uninstall quit: "com.laurenschristian.hush"
 
   zap trash: "~/Library/Preferences/com.laurenschristian.hush.plist"
-
-  caveats <<~EOS
-    Hush is not notarized. Before the first launch, run:
-      xattr -dr com.apple.quarantine /Applications/Hush.app
-  EOS
 end

@@ -12,15 +12,14 @@ cask "portbar" do
   app "PortBar.app"
   binary "#{appdir}/PortBar.app/Contents/MacOS/PortBar", target: "portbar"
 
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/PortBar.app"]
+  end
+
   uninstall quit: "com.laurenschristian.portbar"
 
   zap trash: [
     "~/Library/Preferences/com.laurenschristian.portbar.plist",
     "~/Library/Logs/PortBar",
   ]
-
-  caveats <<~EOS
-    PortBar is not notarized. Before the first launch, run:
-      xattr -dr com.apple.quarantine /Applications/PortBar.app
-  EOS
 end

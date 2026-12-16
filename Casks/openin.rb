@@ -9,9 +9,8 @@ cask "openin" do
 
   app "OpenIn.app"
 
-  # Ad-hoc signed: macOS 27 moves a quarantined copy to the Trash on first launch.
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/OpenIn.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/OpenIn.app"]
   end
 
   zap trash: [

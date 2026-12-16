@@ -12,14 +12,13 @@ cask "binaural" do
 
   app "Binaural.app"
 
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Binaural.app"]
+  end
+
   uninstall quit: "com.lgn.binaural"
 
   zap trash: [
     "~/Library/Preferences/com.lgn.binaural.plist",
   ]
-
-  caveats <<~EOS
-    Binaural is not notarized. Before the first launch, run:
-      xattr -dr com.apple.quarantine /Applications/Binaural.app
-  EOS
 end
